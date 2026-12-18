@@ -12,6 +12,16 @@ RSpec.describe("Medidas") {
     it("dos medidas de igual cantidad pero diferente magnitud son diferentes") {
       expect(1 * Metro).not_to eq(1 * Kilogramo)
     }
+
+    context("en unidades divididas") {
+      it("son iguales si tienen la misma cantidad en la misma unidad") {
+        expect(3 * (Kilogramo / Metro)).to eq(3 * (Kilogramo / Metro))
+      }
+
+      it("son iguales si una es la misma medida expresada en otra unidad de la misma magnitud") {
+        expect(3 * (Kilogramo / Metro)).to eq(3000 * (Gramo / Metro))
+      }
+    }
   }
 
   context("al sumar") {
@@ -72,6 +82,12 @@ RSpec.describe("Medidas") {
       it("escala la cantidad y conserva la unidad") {
         expect((2 * Metro) * 3).to eq(6 * Metro)
       }
+    }
+  }
+
+  context("al dividir dos unidades") {
+    it("da la misma unidad cada vez que se dividen las mismas dos") {
+      expect(Kilogramo / Metro).to be(Kilogramo / Metro)
     }
   }
 

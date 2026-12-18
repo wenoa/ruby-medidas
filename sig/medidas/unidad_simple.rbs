@@ -1,4 +1,7 @@
 module Medidas
   class UnidadSimple < Unidad
+    @unidades_divididas: Hash[Unidad, UnidadDividida]
+
+    def initialize: (String nombre, String simbolo) -> void
   end
 end

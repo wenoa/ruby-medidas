@@ -1,15 +1,17 @@
 RSpec.describe("Medidas") {
-  it("se respetan las equivalencias entre medidas con diferentes unidades de la misma magnitud") {
-    expect(1 * Metro).to eq(1 * Metro)
-    expect(1 * Metro).not_to eq(2 * Metro)
-    expect(1 * Metro).not_to eq(1 * Milimetro)
-    expect(1 * Metro).to eq(1000 * Milimetro)
-    expect(1 * Metro).to eq(0.001 * Kilometro)
-    expect(1 * Kilometro).to eq(1000 * Metro)
-  }
+  context("al comparar por igualdad") {
+    it("se respetan las equivalencias entre medidas con diferentes unidades de la misma magnitud") {
+      expect(1 * Metro).to eq(1 * Metro)
+      expect(1 * Metro).not_to eq(2 * Metro)
+      expect(1 * Metro).not_to eq(1 * Milimetro)
+      expect(1 * Metro).to eq(1000 * Milimetro)
+      expect(1 * Metro).to eq(0.001 * Kilometro)
+      expect(1 * Kilometro).to eq(1000 * Metro)
+    }
 
-  it("dos medidas de igual cantidad pero diferente magnitud son diferentes") {
-    expect(1 * Metro).not_to eq(1 * Kilogramo)
+    it("dos medidas de igual cantidad pero diferente magnitud son diferentes") {
+      expect(1 * Metro).not_to eq(1 * Kilogramo)
+    }
   }
 
   context("al sumar") {
